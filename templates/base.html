@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}App Segura BD{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f5f6f8; color: #222; }
+    .container { max-width: 960px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 12px; margin-bottom: 18px; }
+    .alert { padding: 10px 14px; border-radius: 5px; margin-bottom: 12px; }
+    .alert-success { background: #e6f4ea; color: #137333; }
+    .alert-danger { background: #fce8e6; color: #c5221f; }
+    .alert-warning { background: #fef7e0; color: #b06000; }
+    .alert-info { background: #e8f0fe; color: #1967d2; }
+    input, button { padding: 7px 10px; margin: 4px 2px; border-radius: 4px; border: 1px solid #ccc; }
+    button { background: #1a73e8; color: #fff; border: none; cursor: pointer; }
+    button.danger { background: #c5221f; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 14px; }
+    th { background: #f0f2f5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div><strong>Gestión Segura de Inventario (PostgreSQL + Flask)</strong></div>
+      {% if session.get("user_id") %}
+        <form method="POST" action="{{ url_for('logout') }}">
+          <span>{{ session.get("user_nombre") }} ({{ session.get("user_rol") }})</span>
+          <input type="hidden" name="csrf" value="{{ token_csrf() }}">
+          <button>Cerrar sesión</button>
+        </form>
+      {% endif %}
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
